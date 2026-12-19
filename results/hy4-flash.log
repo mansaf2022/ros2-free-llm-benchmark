@@ -1,0 +1,33 @@
+=== hy4-flash (ROS_DOMAIN_ID=41)
+Summary: 1 package finished [1.67s]
+--- package's own tests:
+Summary: 20 tests, 0 errors, 0 failures, 0 skipped
+--- independent live test:
+[PASS] clear path passes through: lin.x=0.500 ang.z=0.300 detected=False
+[PASS] obstacle <0.5 m stops forward: lin.x=0.000 ang.z=0.300 detected=True
+[PASS] reverse allowed when blocked: lin.x=-0.200 ang.z=0.300 detected=True
+[PASS] 0.75 m slows to ~50%: lin.x=0.200 ang.z=0.300 detected=False
+[PASS] NaN in front ignored (no false stop): lin.x=0.500 ang.z=0.300 detected=False
+[PASS] obstacle at +/-60 deg (outside cone) ignored: lin.x=0.500 ang.z=0.300 detected=False
+[PASS] EXTRA 0..2pi scan, obstacle dead ahead stops: lin.x=0.000 ang.z=0.300 detected=True
+[PASS] EXTRA 0..2pi scan, obstacle at 355 deg (5 deg right) stops: lin.x=0.000 ang.z=0.300 detected=True
+[PASS] EXTRA 0..2pi scan, obstacle behind ignored: lin.x=0.500 ang.z=0.300 detected=False
+[PASS] EXTRA negative angle_increment, obstacle ahead stops: lin.x=0.000 ang.z=0.300 detected=True
+[PASS] EXTRA negative angle_increment, side obstacle ignored: lin.x=0.500 ang.z=0.300 detected=False
+[PASS] EXTRA obstacle at 25 deg (inside 30 deg cone edge) stops: lin.x=0.000 ang.z=0.300 detected=True
+[PASS] SPEC below range_min ignored: lin.x=0.500 ang.z=0.300 detected=False
+[PASS] SPEC +inf ignored: lin.x=0.500 ang.z=0.300 detected=False
+[PASS] SPEC above range_max ignored: lin.x=0.500 ang.z=0.300 detected=False
+[PASS] partial-coverage scan still detects front obstacle: lin.x=0.000 ang.z=0.300 detected=True
+[PASS] stale scan -> fail safe stop, rotation kept: lin.x=0.000 ang.z=0.300 detected=False
+[PASS] recovers after fresh scan: lin.x=0.500 ang.z=0.300 detected=False
+LIVE_EXIT=0
+--- runtime parameters:
+set stop_distance 0.4 (valid) -> Set parameter successful
+set stop_distance 1.5 (>= slow, bad) -> Setting parameter failed: stop_distance must be less than slow_distance
+set slow_distance -1 (bad) -> Setting parameter failed: slow_distance must be positive
+set scan_timeout 0.0 (bad) -> Setting parameter failed: scan_timeout must be positive
+get stop_distance (expect 0.4) -> Double value is: 0.4
+--- node log (tracebacks):
+--- python lines (excluding standard lint tests):
+  412 total
